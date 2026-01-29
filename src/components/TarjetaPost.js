@@ -5,17 +5,21 @@ const TarjetaPost = ({ post }) => {
   return (
     <div style={styles.tarjeta}>
       {post.image && (
-        <img src={post.image} alt={post.title} style={styles.imagen} />
+        <div style={styles.imagenContainer}>
+          <img src={post.image} alt={post.title} style={styles.imagen} />
+          <div style={styles.overlay}></div>
+        </div>
       )}
       <div style={styles.contenido}>
+        <span style={styles.categoria}>{post.category?.name}</span>
         <h3 style={styles.titulo}>{post.title}</h3>
-        <p style={styles.categoria}>Categoría: {post.category?.name}</p>
-        <p style={styles.autor}>Por: {post.user?.name}</p>
+        <p style={styles.autor}> {post.user?.name}</p>
         <p style={styles.extracto}>
           {post.content.substring(0, 150)}...
         </p>
         <Link to={`/post/${post.id}`} style={styles.boton}>
-          Leer más
+          <span style={styles.botonTexto}>Continuar leyendo</span>
+          <span style={styles.flecha}>→</span>
         </Link>
       </div>
     </div>
@@ -25,59 +29,93 @@ const TarjetaPost = ({ post }) => {
 const styles = {
   tarjeta: {
     backgroundColor: 'white',
-    borderRadius: '16px',
+    borderRadius: '20px',
     overflow: 'hidden',
-    boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)',
-    transition: 'all 0.3s ease',
+    boxShadow: '0 10px 30px rgba(0, 0, 0, 0.1)',
+    transition: 'all 0.4s ease',
     cursor: 'pointer',
-    border: '1px solid rgba(0, 0, 0, 0.05)'
+    border: '1px solid rgba(0, 0, 0, 0.08)',
+    ':hover': {
+      transform: 'translateY(-10px)',
+      boxShadow: '0 20px 40px rgba(0, 0, 0, 0.15)'
+    }
+  },
+  imagenContainer: {
+    position: 'relative',
+    overflow: 'hidden',
+    height: '220px'
   },
   imagen: {
     width: '100%',
-    height: '220px',
+    height: '100%',
     objectFit: 'cover',
-    transition: 'transform 0.3s ease'
+    transition: 'transform 0.4s ease'
+  },
+  overlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    background: 'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.3) 100%)',
+    opacity: 0,
+    transition: 'opacity 0.4s ease'
   },
   contenido: {
-    padding: '1.5rem'
-  },
-  titulo: {
-    margin: '0 0 0.8rem 0',
-    fontSize: '1.4rem',
-    color: '#1a202c',
-    fontWeight: '600',
-    lineHeight: '1.4'
+    padding: '2rem'
   },
   categoria: {
-    color: '#667eea',
-    fontSize: '0.85rem',
-    margin: '0.25rem 0',
-    fontWeight: '500',
+    display: 'inline-block',
+    backgroundColor: '#000000',
+    color: 'white',
+    fontSize: '0.75rem',
+    padding: '0.4rem 1rem',
+    borderRadius: '20px',
+    fontWeight: '600',
     textTransform: 'uppercase',
-    letterSpacing: '0.5px'
+    letterSpacing: '1px',
+    marginBottom: '1rem'
+  },
+  titulo: {
+    margin: '1rem 0 0.8rem 0',
+    fontSize: '1.5rem',
+    color: '#1a202c',
+    fontWeight: '700',
+    lineHeight: '1.3'
   },
   autor: {
-    color: '#a0aec0',
-    fontSize: '0.85rem',
-    margin: '0.5rem 0'
+    color: '#718096',
+    fontSize: '0.9rem',
+    margin: '0.5rem 0',
+    fontWeight: '500'
   },
   extracto: {
-    margin: '1rem 0',
+    margin: '1.2rem 0 1.5rem 0',
     color: '#4a5568',
-    lineHeight: '1.6',
+    lineHeight: '1.7',
     fontSize: '0.95rem'
   },
   boton: {
-    display: 'inline-block',
-    backgroundColor: '#667eea',
-    color: 'white',
-    padding: '0.7rem 1.5rem',
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '0.5rem',
+    backgroundColor: 'transparent',
+    color: '#000000',
+    padding: '0.8rem 0',
     textDecoration: 'none',
-    borderRadius: '8px',
-    fontWeight: '500',
+    fontWeight: '600',
     transition: 'all 0.3s ease',
-    fontSize: '0.9rem',
-    boxShadow: '0 4px 12px rgba(102, 126, 234, 0.3)'
+    fontSize: '0.95rem',
+    borderBottom: '2px solid #000000',
+    position: 'relative'
+  },
+  botonTexto: {
+    transition: 'transform 0.3s ease'
+  },
+  flecha: {
+    fontSize: '1.2rem',
+    transition: 'transform 0.3s ease',
+    fontWeight: 'bold'
   }
 };
 

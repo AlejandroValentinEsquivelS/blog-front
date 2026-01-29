@@ -19,7 +19,7 @@ const Navbar = () => {
               {user.role === 'admin' && (
                 <>
                   <Link to="/crear-post" style={styles.link}>Crear Post</Link>
-                  <Link to="/admin" style={styles.link}>Admin</Link>
+                  
                 </>
               )}
               <span style={styles.usuario}>Hola, {user.name}</span>
@@ -39,13 +39,14 @@ const Navbar = () => {
 
 const styles = {
   nav: {
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+    backgroundColor: '#000000',
     backdropFilter: 'blur(10px)',
-    boxShadow: '0 2px 20px rgba(0, 0, 0, 0.1)',
+    boxShadow: '0 2px 20px rgba(255, 255, 255, 0.1)',
     padding: '1rem 2rem',
     position: 'sticky',
     top: 0,
-    zIndex: 1000
+    zIndex: 1000,
+    borderBottom: '1px solid #222'
   },
   container: {
     maxWidth: '1200px',
@@ -55,11 +56,12 @@ const styles = {
     alignItems: 'center'
   },
   logo: {
-    color: '#667eea',
+    color: '#ffffff',
     fontSize: '1.5rem',
     fontWeight: '700',
     textDecoration: 'none',
-    transition: 'color 0.3s ease'
+    transition: 'color 0.3s ease',
+    textShadow: '0 0 10px rgba(255, 255, 255, 0.3)'
   },
   menu: {
     display: 'flex',
@@ -67,27 +69,30 @@ const styles = {
     alignItems: 'center'
   },
   link: {
-    color: '#4a5568',
+    color: '#e0e0e0',
     textDecoration: 'none',
     fontWeight: '500',
     transition: 'color 0.3s ease',
     fontSize: '0.95rem'
   },
   usuario: {
-    color: '#667eea',
+    color: '#ffffff',
     fontWeight: '500',
     fontSize: '0.95rem'
   },
   boton: {
-    backgroundColor: '#667eea',
+    background: 'linear-gradient(135deg, #dc2626 0%, #991b1b 100%)',
     color: 'white',
-    border: 'none',
+    border: '2px solid #ef4444',
     padding: '0.6rem 1.5rem',
-    borderRadius: '8px',
+    borderRadius: '25px',
     cursor: 'pointer',
-    fontWeight: '500',
+    fontWeight: '600',
     transition: 'all 0.3s ease',
-    boxShadow: '0 4px 12px rgba(102, 126, 234, 0.3)'
+    boxShadow: '0 4px 15px rgba(220, 38, 38, 0.4)',
+    textTransform: 'uppercase',
+    fontSize: '0.85rem',
+    letterSpacing: '0.5px'
   }
 };
 

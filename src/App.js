@@ -8,6 +8,9 @@ import DetallePost from './pages/DetallePost';
 import CrearPost from './pages/CrearPost';
 import Categorias from './pages/Categorias';
 import Inicio from './pages/Inicio';
+import CategoriaDetalle from './pages/CategoriaDetalle';  
+import EditarPost from './pages/EditarPost';
+
 
 function App() {
   return (
@@ -22,6 +25,8 @@ function App() {
             <Route path="/post/:id" element={<DetallePost />} />
             <Route path="/crear-post" element={<CrearPost />} />
             <Route path="/categorias" element={<Categorias />} />
+            <Route path="/categorias/:id" element={<CategoriaDetalle />} />  
+            <Route path="/editar-post/:id" element={<EditarPost />} />
           </Routes>
         </div>
       </Router>

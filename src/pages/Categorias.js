@@ -248,7 +248,7 @@ const styles = {
   }
 };
 
-// Añadir animación de carga
+//Animación de carga
 if (typeof window !== 'undefined') {
   const style = document.createElement('style');
   style.innerHTML = `
