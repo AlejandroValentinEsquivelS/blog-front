@@ -101,10 +101,7 @@ const CrearPost = () => {
 
   return (
     <div style={styles.contenedor}>
-      <button onClick={() => navigate(-1)} style={styles.botonVolver}>
-        <span style={styles.volverFlecha}>←</span>
-        <span>Volver</span>
-      </button>
+     
 
       <div style={styles.formContainer}>
         <div style={styles.header}>
@@ -160,7 +157,6 @@ const CrearPost = () => {
           <div style={styles.formGroup}>
             <label style={styles.label}>
               URL de la Imagen
-              <span style={styles.optional}>(Opcional)</span>
             </label>
             <input
               type="text"

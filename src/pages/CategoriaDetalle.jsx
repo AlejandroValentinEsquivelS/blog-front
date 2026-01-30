@@ -81,9 +81,7 @@ const CategoriaDetalle = () => {
 
       {categoria.posts?.length === 0 ? (
         <div style={styles.vacio}>
-          <div style={styles.vacioIcono}>📝</div>
           <p style={styles.vacioTexto}>Aún no hay publicaciones en esta categoría.</p>
-          <p style={styles.vacioSubtexto}>¡Sé el primero en crear contenido aquí!</p>
         </div>
       ) : (
         <div style={styles.grid}>

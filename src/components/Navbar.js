@@ -5,6 +5,11 @@ import { AuthContext } from '../context/AuthContext';
 const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
 
+  // Determinamos el texto del enlace "Registrarse"
+  const textoRegistro = !user 
+    ? 'Registrarse' 
+    : (user.role === 'admin' ? 'Registrar nuevo usuario' : null);
+
   return (
     <nav style={styles.nav}>
       <div style={styles.container}>
@@ -14,21 +19,29 @@ const Navbar = () => {
           <Link to="/" style={styles.link}>Inicio</Link>
           <Link to="/categorias" style={styles.link}>Categorías</Link>
           
-          {user ? (
+          {/* Solo visible para admin */}
+          {user && user.role === 'admin' && (
+            <Link to="/crear-post" style={styles.link}>Crear Post</Link>
+          )}
+
+          
+
+          {/* Iniciar Sesión → solo cuando NO hay sesión */}
+          {!user && (
+            <Link to="/login" style={styles.link}>Iniciar Sesión</Link>
+          )}
+
+          {/* Enlace de registro → solo cuando corresponde */}
+          {textoRegistro && (
+            <Link to="/registro" style={styles.link}>
+              {textoRegistro}
+            </Link>
+          )}
+          {/* Saludo + cerrar sesión → cuando hay cualquier usuario logueado */}
+          {user && (
             <>
-              {user.role === 'admin' && (
-                <>
-                  <Link to="/crear-post" style={styles.link}>Crear Post</Link>
-                  
-                </>
-              )}
               <span style={styles.usuario}>Hola, {user.name}</span>
               <button onClick={logout} style={styles.boton}>Cerrar Sesión</button>
-            </>
-          ) : (
-            <>
-              <Link to="/login" style={styles.link}>Iniciar Sesión</Link>
-              <Link to="/registro" style={styles.link}>Registrarse</Link>
             </>
           )}
         </div>
@@ -66,7 +79,8 @@ const styles = {
   menu: {
     display: 'flex',
     gap: '2rem',
-    alignItems: 'center'
+    alignItems: 'center',
+    flexWrap: 'wrap'  // por si la pantalla es muy pequeña
   },
   link: {
     color: '#e0e0e0',

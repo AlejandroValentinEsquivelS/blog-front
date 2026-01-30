@@ -96,7 +96,7 @@ const styles = {
   boton: {
     width: '100%',
     padding: '1rem',
-    backgroundColor: '#667eea',
+    backgroundColor: '#000000',
     color: 'white',
     border: 'none',
     borderRadius: '10px',

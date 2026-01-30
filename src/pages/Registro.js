@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 
 const Registro = () => {
+  const { user } = useContext(AuthContext);
   const [nombre, setNombre] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -12,12 +13,37 @@ const Registro = () => {
   const { register } = useContext(AuthContext);
   const navigate = useNavigate();
 
+  const esAdminLogueado = user && user.role === 'admin';
+  const opcionesRol = esAdminLogueado 
+    ? [
+        { value: 'user', label: 'Usuario' },
+        { value: 'admin', label: 'Administrador' }
+      ]
+    : [
+        { value: 'user', label: 'Usuario' }
+      ];
+
+  const resetFormulario = () => {
+    setNombre('');
+    setEmail('');
+    setPassword('');
+    setRol('user');
+    setError('');
+  };
+
   const manejarSubmit = async (e) => {
     e.preventDefault();
     try {
-      await register(nombre, email, password, rol);
-      setExito('Usuario registrado. Redirigiendo al login...');
-      setTimeout(() => navigate('/login'), 2000);
+      const rolFinal = esAdminLogueado ? rol : 'user';
+
+      await register(nombre, email, password, rolFinal);
+      
+      setExito('Usuario registrado correctamente');
+      resetFormulario();  
+      if (!user) {
+        setTimeout(() => navigate('/login'), 2000);
+      }
+
     } catch (error) {
       setError('Error al registrar usuario');
     }
@@ -29,44 +55,57 @@ const Registro = () => {
         <h2 style={styles.titulo}>Registro</h2>
         {error && <p style={styles.error}>{error}</p>}
         {exito && <p style={styles.exito}>{exito}</p>}
+
         <form onSubmit={manejarSubmit}>
           <div style={styles.campo}>
             <label style={styles.label}>Nombre:</label>
-            <input
-              type="text"
-              value={nombre}
-              onChange={(e) => setNombre(e.target.value)}
-              required
-              style={styles.input}
+            <input 
+              type="text" 
+              value={nombre} 
+              onChange={e => setNombre(e.target.value)} 
+              required 
+              style={styles.input} 
             />
           </div>
+
           <div style={styles.campo}>
             <label style={styles.label}>Email:</label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              style={styles.input}
+            <input 
+              type="email" 
+              value={email} 
+              onChange={e => setEmail(e.target.value)} 
+              required 
+              style={styles.input} 
             />
           </div>
+
           <div style={styles.campo}>
             <label style={styles.label}>Contraseña:</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              style={styles.input}
+            <input 
+              type="password" 
+              value={password} 
+              onChange={e => setPassword(e.target.value)} 
+              required 
+              style={styles.input} 
             />
           </div>
+
           <div style={styles.campo}>
             <label style={styles.label}>Rol:</label>
-            <select value={rol} onChange={(e) => setRol(e.target.value)} style={styles.input}>
-              <option value="user">Usuario</option>
-              <option value="admin">Administrador</option>
+            <select 
+              value={rol} 
+              onChange={e => setRol(e.target.value)} 
+              style={styles.input}
+              disabled={!esAdminLogueado}
+            >
+              {opcionesRol.map(op => (
+                <option key={op.value} value={op.value}>
+                  {op.label}
+                </option>
+              ))}
             </select>
           </div>
+
           <button type="submit" style={styles.boton}>
             Registrarse
           </button>
@@ -118,7 +157,7 @@ const styles = {
   boton: {
     width: '100%',
     padding: '1rem',
-    backgroundColor: '#667eea',
+    backgroundColor: '#000000',
     color: 'white',
     border: 'none',
     borderRadius: '10px',
